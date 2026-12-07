@@ -82,6 +82,7 @@ class BroveyPanSharpenTransform(ImageTransform):
     """
 
     pan_weight: Annotated[float, Range(min=0.1, max=5.0), Desc("Pan intensity multiplier")] = 1.0
+    __kwarg_inputs__ = {"pan": "raster"}
 
     def __init__(self, pan_weight: float = 1.0) -> None:
         self.pan_weight = float(pan_weight)
@@ -107,6 +108,7 @@ class SimpleMeanFusionTransform(ImageTransform):
     """Weighted linear average fusion."""
 
     pan_weight: Annotated[float, Range(min=0.0, max=1.0), Desc("Weight of pan relative to multispectral")] = 0.5
+    __kwarg_inputs__ = {"pan": "raster"}
 
     def __init__(self, pan_weight: float = 0.5) -> None:
         self.pan_weight = float(pan_weight)
