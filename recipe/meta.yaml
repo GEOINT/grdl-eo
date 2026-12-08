@@ -1,0 +1,47 @@
+{% set name = "grdl-eo" %}
+{% set version = "0.1.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script: {{ PYTHON }} -m pip install . --no-deps --no-build-isolation -vv
+
+requirements:
+  host:
+    - python >=3.11
+    - pip
+    - setuptools >=68.0
+    - wheel
+  run:
+    - python >=3.11
+    - grdl >=0.8.1
+    - numpy >=2.0.0
+    - scipy >=1.11.0
+
+test:
+  imports:
+    - grdl_eo
+  requires:
+    - pip
+  commands:
+    - pip check
+
+about:
+  home: https://github.com/GEOINT/grdl-eo
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: GEOINT Rapid Development Library EO/MSI/HSI/IR Component Catalog
+  dev_url: https://github.com/GEOINT/grdl-eo
+
+extra:
+  recipe-maintainers:
+    - geoint
+
